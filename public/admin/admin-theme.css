@@ -1,0 +1,55 @@
+:root {
+  /* Override Payload defaults with brand tokens */
+  --theme-bg: #050505;
+  --theme-elevation-50: #0E0E0E;
+  --theme-elevation-100: #1A1A1A;
+  --theme-elevation-200: #0E0E0E;
+  
+  --theme-text: #FFFFFF;
+  --theme-text-dim: #A8B0C8;
+  
+  --theme-primary-500: #36C9F6;
+  --theme-primary-600: #2AB4DD;
+  --theme-primary-700: #203762;
+  
+  --theme-accent-500: #A637FF;
+  --theme-accent-600: #491078;
+  
+  --theme-success-500: #10B981;
+  --theme-error-500: #EF4444;
+  --theme-warning-500: #F59E0B;
+  
+  --theme-radius-sm: 6px;
+  --theme-radius-md: 12px;
+  
+  --theme-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --theme-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Force left-aligned text in admin */
+.payload-admin {
+  text-align: left;
+}
+
+/* Compact product cards in list view */
+.payload-admin .collection-list .row {
+  background: var(--theme-elevation-50);
+  border-radius: var(--theme-radius-md);
+  box-shadow: var(--theme-shadow-sm);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+/* Brand CTAs in admin */
+.payload-admin .btn--style-primary {
+  background: var(--theme-primary-500);
+  color: var(--theme-text);
+  font-weight: 700;
+  border-radius: var(--theme-radius-sm);
+  transition: all 220ms ease-out;
+}
+
+.payload-admin .btn--style-primary:hover {
+  background: var(--theme-primary-600);
+  transform: scale(1.03);
+}

@@ -1,0 +1,265 @@
+{
+  "collections": {
+    "products": {
+      "slug": "products",
+      "labels": {
+        "singular": "Product",
+        "plural": "Products"
+      },
+      "admin": {
+        "useAsTitle": "title",
+        "defaultColumns": ["title", "sku", "price", "inventory", "featured"],
+        "listSearchableFields": ["title", "sku"],
+        "preview": true
+      },
+      "access": {
+        "read": true
+      },
+      "fields": [
+        {
+          "name": "slug",
+          "type": "text",
+          "required": true,
+          "unique": true,
+          "admin": {
+            "position": "sidebar"
+          }
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "maxLength": 120
+        },
+        {
+          "name": "shortDescription",
+          "type": "richText",
+          "admin": {
+            "description": "Brief product overview (max 3 blocks)"
+          }
+        },
+        {
+          "name": "description",
+          "type": "richText",
+          "admin": {
+            "description": "Full product description"
+          }
+        },
+        {
+          "name": "sku",
+          "type": "text",
+          "required": true,
+          "unique": true,
+          "admin": {
+            "position": "sidebar"
+          }
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "required": true,
+          "min": 0,
+          "admin": {
+            "step": 0.01
+          }
+        },
+        {
+          "name": "compareAtPrice",
+          "type": "number",
+          "min": 0,
+          "admin": {
+            "description": "Original price for sale comparison",
+            "step": 0.01
+          }
+        },
+        {
+          "name": "inventory",
+          "type": "number",
+          "required": true,
+          "defaultValue": 0,
+          "min": 0,
+          "admin": {
+            "position": "sidebar"
+          }
+        },
+        {
+          "name": "images",
+          "type": "array",
+          "required": true,
+          "minRows": 1,
+          "maxRows": 10,
+          "fields": [
+            {
+              "name": "image",
+              "type": "upload",
+              "relationTo": "media",
+              "required": true
+            },
+            {
+              "name": "alt",
+              "type": "text",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "variants",
+          "type": "array",
+          "admin": {
+            "description": "Product variants (size, color, etc.)"
+          },
+          "fields": [
+            {
+              "name": "name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "sku",
+              "type": "text",
+              "required": true,
+              "unique": true
+            },
+            {
+              "name": "price",
+              "type": "number",
+              "required": true,
+              "min": 0
+            },
+            {
+              "name": "inventory",
+              "type": "number",
+              "required": true,
+              "defaultValue": 0,
+              "min": 0
+            },
+            {
+              "name": "options",
+              "type": "array",
+              "fields": [
+                {
+                  "name": "key",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "value",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "categories",
+          "type": "relationship",
+          "relationTo": "categories",
+          "hasMany": true,
+          "admin": {
+            "position": "sidebar"
+          }
+        },
+        {
+          "name": "featured",
+          "type": "checkbox",
+          "defaultValue": false,
+          "admin": {
+            "position": "sidebar"
+          }
+        },
+        {
+          "name": "specifications",
+          "type": "array",
+          "admin": {
+            "description": "Technical specifications"
+          },
+          "fields": [
+            {
+              "name": "label",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "value",
+              "type": "text",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "trustBadges",
+          "type": "array",
+          "admin": {
+            "description": "Trust icons (fast shipping, secure payment, etc.)"
+          },
+          "fields": [
+            {
+              "name": "icon",
+              "type": "text",
+              "required": true,
+              "admin": {
+                "description": "Icon identifier (e.g., 'shipping', 'secure', 'warranty')"
+              }
+            },
+            {
+              "name": "label",
+              "type": "text",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "seo",
+          "type": "group",
+          "admin": {
+            "position": "sidebar"
+          },
+          "fields": [
+            {
+              "name": "metaTitle",
+              "type": "text",
+              "maxLength": 60
+            },
+            {
+              "name": "metaDescription",
+              "type": "textarea",
+              "maxLength": 160
+            },
+            {
+              "name": "ogImage",
+              "type": "upload",
+              "relationTo": "media"
+            }
+          ]
+        },
+        {
+          "name": "publishedAt",
+          "type": "date",
+          "admin": {
+            "position": "sidebar",
+            "date": {
+              "pickerAppearance": "dayAndTime"
+            }
+          }
+        },
+        {
+          "name": "createdBy",
+          "type": "relationship",
+          "relationTo": "users",
+          "admin": {
+            "position": "sidebar",
+            "readOnly": true
+          }
+        }
+      ],
+      "hooks": {
+        "afterChange": [
+          {
+            "description": "Invalidate cache and sync to products.json"
+          }
+        ]
+      }
+    }
+  }
+}

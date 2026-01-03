@@ -43,6 +43,11 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     bundler: webpackBundler(), // bundler-config
+    css: path.resolve(__dirname, '../../public/admin/admin-theme.css'),
+    meta: {
+      titleSuffix: '- E-commerce Admin',
+      favicon: '/favicon.ico',
+    },
     components: {
       // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
       // Feel free to delete this at any time. Simply remove the line below and the import `BeforeLogin` statement on line 15.
