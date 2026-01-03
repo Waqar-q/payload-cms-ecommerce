@@ -1,0 +1,114 @@
+{
+  "colors": {
+    "bg": {
+      "900": "#050505",
+      "800": "#0A0A0A"
+    },
+    "surface": {
+      "100": "#0E0E0E",
+      "200": "#1A1A1A"
+    },
+    "primary": {
+      "300": "#5DD5F9",
+      "500": "#36C9F6",
+      "600": "#2AB4DD",
+      "700": "#203762",
+      "800": "#1A2D51"
+    },
+    "accent": {
+      "300": "#B857FF",
+      "400": "#A637FF",
+      "500": "#8C2DD9",
+      "600": "#491078",
+      "700": "#3A0D61"
+    },
+    "muted": {
+      "300": "#A8B0C8",
+      "400": "#8A93AB",
+      "500": "#6C768E"
+    },
+    "text": {
+      "100": "#FFFFFF",
+      "200": "#E5E5E5",
+      "300": "#CCCCCC"
+    },
+    "semantic": {
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#EF4444",
+      "info": "#3B82F6"
+    }
+  },
+  "spacing": {
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "20px",
+    "6": "24px",
+    "7": "32px",
+    "8": "48px",
+    "9": "64px"
+  },
+  "typography": {
+    "fontFamily": {
+      "primary": "'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    },
+    "fontSize": {
+      "xs": "14px",
+      "sm": "16px",
+      "base": "16px",
+      "md": "18px",
+      "lg": "20px",
+      "xl": "28px",
+      "2xl": "40px",
+      "3xl": "64px"
+    },
+    "fontWeight": {
+      "regular": "400",
+      "medium": "500",
+      "semibold": "600",
+      "bold": "700",
+      "extrabold": "800"
+    },
+    "lineHeight": {
+      "tight": "1.2",
+      "base": "1.45",
+      "relaxed": "1.6"
+    },
+    "letterSpacing": {
+      "tight": "-0.02em",
+      "normal": "0",
+      "wide": "0.02em",
+      "headline": "0.075em"
+    }
+  },
+  "borderRadius": {
+    "sm": "6px",
+    "base": "12px",
+    "lg": "16px",
+    "full": "9999px"
+  },
+  "shadows": {
+    "card": "0 2px 8px rgba(0, 0, 0, 0.35)",
+    "elevated": "0 8px 24px rgba(0, 0, 0, 0.45)",
+    "focus": "0 0 0 2px rgba(54, 201, 246, 0.4)",
+    "inner": "inset 0 2px 4px rgba(0, 0, 0, 0.2)"
+  },
+  "transitions": {
+    "fast": "150ms ease-out",
+    "base": "220ms ease-out",
+    "slow": "300ms ease-out"
+  },
+  "grid": {
+    "columns": 12,
+    "gutter": "24px",
+    "maxWidth": "1400px"
+  },
+  "breakpoints": {
+    "sm": "640px",
+    "md": "768px",
+    "lg": "1024px",
+    "xl": "1280px"
+  }
+}
